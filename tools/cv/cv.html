@@ -40,8 +40,7 @@
 Engineering, with an Erasmus+ semester at Gdańsk University of Technology behind me. I enjoy building AI systems end
 to end: preparing data, engineering features, training and fine-tuning Machine Learning and Deep Learning models in
 Python with PyTorch and TensorFlow, and getting them deployed. I've worked on Computer Vision, NLP, recommender systems
-and Generative AI projects such as a RAG chatbot built with Large Language Models and vector databases, and I built a
-music recommender trained on 45 million user–song interactions that runs inside my own desktop and Android app. I'm
+and Generative AI projects such as a RAG chatbot built with Large Language Models and vector databases. I'm
 comfortable with cloud platforms, Docker and MLOps workflows, and I love hackathons and team projects where ideas turn
 into working prototypes fast.</p>
 
@@ -73,10 +72,9 @@ into working prototypes fast.</p>
   <div class="row"><b>Intern – Artificial Intelligence Project</b><span>July 2025 – September 2025</span></div>
   <div class="row meta"><span>FLO Group</span><span>Istanbul, Türkiye</span></div>
   <ul>
-    <li>Developed and trained deep learning models for an e-commerce AI project using PyTorch and Hugging Face Transformers.</li>
-    <li>Built a ResNet-50 based model that extracts features from product images to predict product ratings.</li>
-    <li>Fine-tuned a ViT-GPT2 encoder-decoder model (Vision Transformer encoder, GPT-2 decoder) to generate product image captions.</li>
-    <li>Collaborated with multiple departments in cross-functional meetings and completed technical trainings.</li>
+    <li>Built a ResNet-50 model that predicts product ratings from images and fine-tuned a ViT-GPT2 encoder-decoder to
+      generate product captions, using PyTorch and Hugging Face Transformers.</li>
+    <li>Worked with multiple departments in cross-functional meetings.</li>
   </ul>
 </div>
 <div class="entry">
@@ -98,20 +96,15 @@ into working prototypes fast.</p>
 
 <h2 class="page-break">PROJECTS</h2>
 <div class="project">
-  <b>Songlog – Music Recommender System and Listening Analytics App (Windows + Android)</b>
-  <div class="meta">Python, implicit (kNN, ALS), RP3beta, Kaggle, Electron, React, TypeScript, Flutter, Kotlin, Supabase</div>
+  <b>Songlog – Music Recommender System and Listening App (Windows + Android)</b>
+  <div class="meta">Python, kNN, RP3beta, ALS, Kaggle, Electron, Flutter, Kotlin, Supabase</div>
   <ul>
-    <li>Built a music recommender on the public ListenBrainz dump (246 GB), streaming only the needed data on Kaggle into
-      interaction matrices of 85K users × 276K artists (37.2M pairs) and 88K users × 1.09M songs (45.3M pairs).</li>
-    <li>Compared popularity, item-item kNN, implicit ALS, item2vec, EASE and RP3beta, tuned on validation users and
-      scored once on held-out ones: the artist model reaches 81% Hit@12 and 0.38 NDCG@12 on 8,518 test users
-      (popularity: 52%, 0.11), and fusing kNN and RP3beta with reciprocal rank fusion finds up to 4.75× more songs of
-      new artists than the previous approach.</li>
-    <li>On my own listening history (leave-one-out), the model found twice as many artists as Deezer's related-artists
-      API (sign test, p = 0.02) and won a blind A/B test.</li>
-    <li>Shipped the models offline in my own desktop and Android app, which records plays from any music app without the
-      Spotify API, syncs them through PostgreSQL with row-level security and turns them into statistics, monthly
-      summaries and explained suggestions (95K+ lines of code, 430+ commits).</li>
+    <li>Trained a music recommender on the 246 GB ListenBrainz dump (88K users, 1.09M songs, 45M interactions),
+      comparing kNN, ALS, item2vec, EASE and RP3beta on held-out users.</li>
+    <li>Artist model: 81% Hit@12 vs 52% for popularity. Fusing kNN and RP3beta finds up to 4.75× more songs of new
+      artists, and on my own history it found twice as many artists as Deezer's related-artists API.</li>
+    <li>Runs offline in my own desktop and Android app, which records plays from any music app and syncs them through
+      Supabase (95K+ lines of code).</li>
   </ul>
 </div>
 <div class="project">
@@ -120,14 +113,6 @@ into working prototypes fast.</p>
   <ul>
     <li>Built a skin lesion classification and segmentation pipeline with U-Net, served through a web interface for
       real-time inference, and a RAG chatbot answering questions over a custom knowledge base.</li>
-  </ul>
-</div>
-<div class="project">
-  <b>AutoRate &amp; Caption – Multimodal Product Rating and Image Captioning</b>
-  <div class="meta">Python, PyTorch, Hugging Face Transformers</div>
-  <ul>
-    <li>Trained ResNet-50 to predict product ratings from images and fine-tuned a ViT-GPT2 encoder-decoder to generate
-      product descriptions (FLO Group internship project).</li>
   </ul>
 </div>
 <div class="project">
