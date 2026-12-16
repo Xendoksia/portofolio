@@ -178,42 +178,52 @@ import autorate2 from '../assets/projects/autorate-2.png';
 import tts1 from '../assets/projects/tts-1.png';
 import landcover from '../assets/projects/landcover-result.png';
 
-// Playlist Tracker galerisi: src/assets/projects/playlist/{desktop,mobile}/ klasörlerindeki TÜM görseller otomatik eklenir.
+// Songlog galerisi: src/assets/projects/songlog/{desktop,mobile}/ klasörlerindeki TÜM görseller otomatik eklenir.
 // Önce masaüstü, sonra telefon; sıra dosya adına göre (01-..., 02-...). Telefon görüntüleri 3'erli slayt olur.
 // Açıklama: aşağıdaki listede varsa oradan, yoksa dosya adından ("03-history-tab.png" → "History tab").
-const playlistCaptions: Record<string, { en: string; tr: string }> = {
+const songlogCaptions: Record<string, { en: string; tr: string }> = {
   statistics: {
-    en: 'Listening overview: plays, time, top track and artist',
-    tr: 'Dinleme özeti: dinleme sayısı, süre, en çok dinlenen şarkı ve sanatçı',
+    en: 'Statistics: the month’s plays, time, number one track and artist, in the cover’s colors',
+    tr: 'İstatistikler: ayın dinlemeleri, süresi, bir numaralı şarkı ve sanatçı, kapağın renklerinde',
   },
-  'top-tracks': { en: 'Top tracks with rank changes', tr: 'Sıra değişimleriyle en çok dinlenen şarkılar' },
-  'top-artists': { en: 'Top artists', tr: 'En çok dinlenen sanatçılar' },
-  charts: { en: 'Minutes per day and plays by hour', tr: 'Günlük dakika ve saatlere göre dinleme' },
-  genres: { en: 'Genres and how their share changed', tr: 'Türler ve paylarının nasıl değiştiği' },
-  diversity: { en: 'Diversity: the top 5 artists’ share', tr: 'Çeşitlilik: ilk 5 sanatçının payı' },
-  'album-collage': { en: '3×3 album collage of the period', tr: 'Dönemin 3×3 albüm kolajı' },
-  'track-page': { en: 'Track page', tr: 'Şarkı sayfası' },
-  'artist-page': { en: 'Artist page with MusicBrainz bio', tr: 'MusicBrainz biyografili sanatçı sayfası' },
-  playlists: { en: 'Tracked playlists', tr: 'Takip edilen çalma listeleri' },
-  'monthly-summary': { en: 'Monthly summary: intro slide', tr: 'Aylık özet: giriş slaytı' },
-  'monthly-summary-last': { en: 'Monthly summary: closing overview', tr: 'Aylık özet: kapanış görünümü' },
+  layouts: {
+    en: 'Nine of the 19 statistics layouts, from Pixel to an Edo woodblock print',
+    tr: '19 istatistik düzeninden dokuzu, Piksel’den Edo ahşap baskısına',
+  },
+  discover: {
+    en: 'Discover: today’s pick from the recommendation model, with why it was suggested',
+    tr: 'Keşfet: öneri modelinin bugünkü seçimi ve neden önerildiği',
+  },
+  track: { en: 'Track page: album and the hours you play it', tr: 'Şarkı sayfası: albümü ve en çok dinlendiği saatler' },
+  'track-charts': {
+    en: 'Track page: highlights, days of the week, its climb and alike songs',
+    tr: 'Şarkı sayfası: öne çıkanlar, haftanın günleri, sıralamadaki yükselişi ve benzer şarkılar',
+  },
+  album: { en: 'Album page: the album as a record', tr: 'Albüm sayfası: plak olarak albüm' },
   artist: {
-    en: 'Artist page: bio, plays per day and top tracks',
-    tr: 'Sanatçı sayfası: biyografi, günlük dinleme ve en çok dinlenen şarkılar',
+    en: 'Artist page: a short bio and plays per day',
+    tr: 'Sanatçı sayfası: kısa biyografi ve günlük dinlemeler',
   },
-  recent: {
-    en: 'Recently played with the mini player, recorded from the Spotify app',
-    tr: 'Son dinlenenler ve mini oynatıcı, Spotify uygulamasından kaydedildi',
+  feed: {
+    en: 'Feed: new and coming releases of the artists you play',
+    tr: 'Akış: dinlediğin sanatçıların yeni ve yakında çıkacak işleri',
   },
-  album: {
-    en: 'Album page: how much of it was heard, track by track',
-    tr: 'Albüm sayfası: ne kadarının dinlendiği, şarkı şarkı',
-  },
-  'monthly-summary-desktop': {
-    en: 'Monthly summary, slide by slide: song of the month',
-    tr: 'Slayt slayt aylık özet: ayın şarkısı',
-  },
-  'light-theme': { en: 'Light theme', tr: 'Açık tema' },
+  'monthly-summary': { en: 'Monthly summary: the opening slide', tr: 'Aylık özet: açılış slaytı' },
+  'monthly-summary-song': { en: 'Monthly summary: song of the month', tr: 'Aylık özet: ayın şarkısı' },
+  'share-card': { en: 'Share card in six designs', tr: 'Altı tasarımlı paylaşım kartı' },
+  'top-list': { en: 'The whole top list with a podium', tr: 'Kürsülü tam liste' },
+  charts: { en: 'Plays per day, the busiest hour and discoveries', tr: 'Günlük dinleme, en yoğun saat ve keşifler' },
+  'more-sections': { en: 'Milestones, genres and the album collage', tr: 'Kilometre taşları, türler ve albüm kolajı' },
+  'statistics-light': { en: 'Light theme', tr: 'Açık tema' },
+  'phone-statistics': { en: 'Statistics', tr: 'İstatistikler' },
+  'phone-charts': { en: 'Plays per day and by hour', tr: 'Günlük ve saatlik dinleme' },
+  'phone-artist': { en: 'Artist page', tr: 'Sanatçı sayfası' },
+  'phone-discover': { en: 'Discover', tr: 'Keşfet' },
+  'phone-feed': { en: 'Feed', tr: 'Akış' },
+  'phone-track': { en: 'Track page', tr: 'Şarkı sayfası' },
+  'phone-layout-cyberpunk': { en: 'Cyberpunk layout', tr: 'Siberpunk düzeni' },
+  'phone-layout-woodblock': { en: 'Woodblock print layout', tr: 'Ahşap baskı düzeni' },
+  'phone-layout-synthwave': { en: 'Synthwave layout', tr: 'Synthwave düzeni' },
 };
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const galleryFrom = (files: Record<string, { default: ImageMetadata }>, phone: boolean) =>
@@ -222,14 +232,14 @@ const galleryFrom = (files: Record<string, { default: ImageMetadata }>, phone: b
     .map(([path, mod]) => {
       const key = path.split('/').pop()!.replace(/\.[^.]+$/, '').replace(/^\d+[-_ ]*/, '');
       const fallback = key.replace(/[-_]+/g, ' ');
-      const name = playlistCaptions[key] ?? { en: fallback, tr: fallback };
+      const name = songlogCaptions[phone ? `phone-${key}` : key] ?? songlogCaptions[key] ?? { en: fallback, tr: fallback };
       const where = phone ? { en: 'Android', tr: 'Android' } : { en: 'Desktop', tr: 'Masaüstü' };
       const alt = { en: `${where.en} — ${cap(name.en)}`, tr: `${where.tr} — ${cap(name.tr)}` };
       return { src: mod.default, alt, phone };
     });
-const playlistGallery = [
-  ...galleryFrom(import.meta.glob('../assets/projects/playlist/desktop/*.{png,jpg,jpeg,webp}', { eager: true }), false),
-  ...galleryFrom(import.meta.glob('../assets/projects/playlist/mobile/*.{png,jpg,jpeg,webp}', { eager: true }), true),
+const songlogGallery = [
+  ...galleryFrom(import.meta.glob('../assets/projects/songlog/desktop/*.{png,jpg,jpeg,webp}', { eager: true }), false),
+  ...galleryFrom(import.meta.glob('../assets/projects/songlog/mobile/*.{png,jpg,jpeg,webp}', { eager: true }), true),
 ];
 
 // /projects sayfasındaki büyük vaka kutusu. Tüm sayılar ilgili repo README'sinden.
@@ -474,53 +484,53 @@ const projectsData: ProjectData[] = [
     },
   },
   {
-    title: 'Playlist Tracker',
-    kind: { en: 'Desktop + Android App', tr: 'Masaüstü + Android Uygulaması' },
+    title: 'Songlog',
+    kind: { en: 'Desktop + Android App · RecSys', tr: 'Masaüstü + Android Uygulaması · Öneri Sistemi' },
     description: {
-      en: 'Keeps the history of your Spotify & YouTube playlists and builds your own listening statistics from what you actually play — synced between Windows and Android.',
-      tr: 'Spotify ve YouTube çalma listelerinin geçmişini tutar, gerçekten dinlediklerinden kendi dinleme istatistiklerini çıkarır — Windows ile Android arasında senkron.',
+      en: 'A listening log for Windows and Android that records what you play in any music app, without the Spotify API, and turns it into statistics, monthly summaries and suggestions from its own recommendation model trained on ListenBrainz.',
+      tr: 'Windows ve Android için bir dinleme günlüğü: hangi müzik uygulamasında ne dinlediğini Spotify API’si olmadan kaydeder, istatistiklere ve aylık özetlere dönüştürür, ListenBrainz verisiyle eğitilmiş kendi öneri modeliyle yeni sanatçılar ve şarkılar önerir.',
     },
-    tags: ['Electron', 'React', 'TypeScript', 'Python', 'Flutter', 'Kotlin', 'Supabase', 'SQLite', 'Spotify API', 'YouTube API'],
+    tags: ['Recommender Systems', 'kNN', 'RP3beta', 'Electron', 'React', 'TypeScript', 'Python', 'Flutter', 'Kotlin', 'Supabase', 'SQLite'],
     repo: gh('Spotify-Track-Ur-Playlist'),
     case: {
       order: 2,
       summary: {
-        en: 'Tracks quietly disappear from Spotify playlists and YouTube videos turn into “Deleted video” — with no record of what was there. Wrapped comes once a year and listening data isn’t in the API. Playlist Tracker covers both: a full playlist history and your own listening statistics, on Windows and Android, synced between them.',
-        tr: 'Spotify listelerinden şarkılar sessizce kaybolur, YouTube videoları “Silinmiş video”ya dönüşür — orada ne olduğuna dair hiçbir kayıt kalmaz. Wrapped yılda bir gelir, dinleme verisi de API’de yok. Playlist Tracker ikisini de çözüyor: eksiksiz bir liste geçmişi ve kendi dinleme istatistikleriniz, Windows ve Android’de, aralarında senkron.',
+        en: 'Spotify shows your listening once a year in Wrapped, and its API does not give your plays. Songlog keeps the whole record every day, on your own devices: it reads what Spotify, YouTube Music, Apple Music and other apps play from the system’s media controls, and turns it into statistics, a page for every track, artist and album, monthly summaries and suggestions from a recommendation model of its own. Both apps sync through Supabase and show the same numbers.',
+        tr: 'Spotify dinlediklerini yılda bir kez Wrapped’te gösterir, API’si de dinleme kayıtlarını vermez. Songlog bütün kaydı her gün, kendi cihazlarında tutar: Spotify, YouTube Music, Apple Music ve diğer uygulamaların çaldığını sistemin medya denetimlerinden okur; bunu istatistiklere, her şarkı, sanatçı ve albüm için bir sayfaya, aylık özetlere ve kendi öneri modelinden gelen önerilere dönüştürür. İki uygulama Supabase üzerinden eşitlenir ve aynı sayıları gösterir.',
       },
       built: [
         {
-          en: 'Playlist history: every check snapshots each playlist and diffs it with the previous one — added, removed, unplayable or playable again — and removed tracks keep their title, artist and add date. Background checks every 6/12/24 h with a Windows notification.',
-          tr: 'Liste geçmişi: her kontrolde listenin anlık görüntüsü alınıp bir öncekiyle karşılaştırılır — eklenen, çıkarılan, oynatılamayan ya da yeniden oynatılabilen — ve çıkarılan şarkıların adı, sanatçısı ve eklenme tarihi saklanır. 6/12/24 saatte bir arka planda kontrol ve Windows bildirimi.',
+          en: 'Recommendation model trained for the app: only the needed parts of the 246 GB ListenBrainz dump were streamed on Kaggle into an 85K users × 276K artists matrix (37.2M pairs) and an 88K users × 1.09M songs matrix (45.3M pairs). Artists use item-item kNN (asymmetric cosine on log listens), songs fuse kNN and RP3beta rankings with reciprocal rank fusion. Compared against popularity, implicit ALS, item2vec and EASE, tuned on validation users and scored once on held-out ones.',
+          tr: 'Uygulama için eğitilmiş öneri modeli: 246 GB’lık ListenBrainz dökümünün yalnızca gereken kısımları Kaggle’da akıtılarak 85 bin kullanıcı × 276 bin sanatçılık (37,2 milyon çift) ve 88 bin kullanıcı × 1,09 milyon şarkılık (45,3 milyon çift) matrisler kuruldu. Sanatçılarda item-item kNN (log dinlemelerde asimetrik cosine), şarkılarda kNN ve RP3beta sıralamalarının reciprocal rank fusion ile birleşimi. Popülerlik, implicit ALS, item2vec ve EASE ile karşılaştırıldı, ayarlar doğrulama kullanıcılarında seçildi, test kullanıcılarında bir kez ölçüldü.',
         },
         {
-          en: 'Listening statistics without the Spotify API: plays are read from the Windows media session (WinRT) and, on Android, from a Kotlin NotificationListenerService that keeps recording while the app is closed.',
-          tr: 'Spotify API olmadan dinleme istatistikleri: dinlemeler Windows medya oturumundan (WinRT), Android’de ise uygulama kapalıyken de kayda devam eden bir Kotlin NotificationListenerService’ten okunur.',
+          en: 'Results: on 8,518 held-out users the artist model reaches Hit@12 81% and NDCG@12 0.38 (popularity 52% and 0.11). Song discovery finds 3.5–4.75× more hidden songs of never-played artists than showing suggested artists’ top songs. On my own history (leave one out) it found twice as many hidden artists as Deezer’s related artists (sign test p = 0.02) and won a blind A/B test.',
+          tr: 'Sonuçlar: 8.518 test kullanıcısında sanatçı modeli Hit@12 %81 ve NDCG@12 0,38’e ulaşıyor (popülerlik %52 ve 0,11). Şarkı keşfi, hiç dinlenmemiş sanatçıların gizli şarkılarını önerilen sanatçıların en popüler şarkılarını göstermeye göre 3,5–4,75 kat daha fazla buluyor. Kendi geçmişimde (birini dışarıda bırak) Deezer’ın benzer sanatçılarına göre iki kat fazla gizli sanatçı buldu (işaret testi p = 0,02) ve kör A/B testini kazandı.',
         },
         {
-          en: 'Play-detection rules: a play counts after 30 s, listening time comes from how far the position really moved, and repeats/skips are handled — written once per platform and tested against each other so both show the same numbers.',
-          tr: 'Dinleme algılama kuralları: 30 sn’den sonra dinleme sayılır, dinleme süresi konumun gerçekte ne kadar ilerlediğinden hesaplanır, tekrarlar/atlamalar ele alınır — her platform için ayrı yazıldı ve ikisi aynı sayıları göstersin diye birbirine karşı test edildi.',
+          en: 'The models ship with the app as compact int32 neighbour tables and run offline on both platforms with the same scoring: recency-weighted seeds, a diversity decay, nothing already played, and a popular / balanced / niche setting. Each suggestion shows why it was picked, and a report tracks which ones were played later.',
+          tr: 'Modeller uygulamayla birlikte sıkıştırılmış int32 komşu tabloları olarak gelir ve iki platformda da aynı puanlamayla çevrimdışı çalışır: yakın zamana göre ağırlıklı tohumlar, çeşitlilik için azalma, dinlenmiş hiçbir şey önerilmez, popüler / dengeli / niş ayarı. Her öneri neden seçildiğini gösterir, bir karne sonradan hangilerinin dinlendiğini izler.',
         },
         {
-          en: 'Stats for any week, month or year: top 10s with rank changes, minutes per day, plays by hour, genres (MusicBrainz + Wikidata), discoveries, diversity, milestones, album collage, detail pages and a slide-by-slide “Wrapped”-style monthly summary.',
-          tr: 'Herhangi bir hafta, ay ya da yıl için istatistik: sıra değişimleriyle ilk 10’lar, günlük dakika, saatlere göre dinleme, türler (MusicBrainz + Wikidata), keşifler, çeşitlilik, kilometre taşları, albüm kolajı, detay sayfaları ve slayt slayt “Wrapped” tarzı aylık özet.',
+          en: 'Recording without the Spotify API: Windows media sessions (WinRT) on the PC, a Kotlin NotificationListenerService on Android that keeps recording while the app is closed. A play counts after 30 s and listening time comes from how far the position moved. Plays from video apps are cleaned and checked against Deezer’s catalog, so covers, mashups and fan uploads are left out, and the title rules are kept in Python, Dart and Kotlin and tested against the same cases.',
+          tr: 'Spotify API’si olmadan kayıt: PC’de Windows medya oturumları (WinRT), Android’de uygulama kapalıyken de kayda devam eden bir Kotlin NotificationListenerService. Bir dinleme 30 sn’den sonra sayılır, süre konumun gerçekte ne kadar ilerlediğinden hesaplanır. Video uygulamalarından gelen dinlemeler temizlenip Deezer kataloğuyla doğrulanır, böylece cover, mashup ve hayran yüklemeleri sayılmaz ve başlık kuralları Python, Dart ve Kotlin’de tutulur ve aynı vakalarla test edilir.',
         },
         {
-          en: 'Offline-first sync over Supabase (Postgres + Row Level Security + Google OAuth): local SQLite is the main copy, only changes go up; device-independent UUIDs and a last-change-wins Postgres trigger resolve conflicts.',
-          tr: 'Supabase üzerinden çevrimdışı öncelikli senkron (Postgres + Row Level Security + Google OAuth): ana kopya yerel SQLite, yalnızca değişiklikler gönderilir; cihazdan bağımsız UUID’ler ve “son değişiklik kazanır” Postgres tetikleyicisi çakışmaları çözer.',
+          en: 'Statistics for any week, month, year or picked dates: top lists with rank changes, genres (MusicBrainz + Wikidata), streaks, milestones, a page for every track, artist and album, a Feed of new releases, friends with a weekly podium and match score, Wrapped-style monthly summaries in seasonal themes, share cards, and 19 statistics layouts from Pixel and Cassette to Cyberpunk and an Edo woodblock print.',
+          tr: 'Herhangi bir hafta, ay, yıl ya da seçilen günler için istatistik: sıra değişimli listeler, türler (MusicBrainz + Wikidata), seriler, kilometre taşları, her şarkı, sanatçı ve albüm için bir sayfa, yeni çıkanlar akışı, haftalık kürsü ve uyum puanıyla arkadaşlar, mevsim temalı Wrapped tarzı aylık özetler, paylaşım kartları ve Piksel ile Kaset’ten Siberpunk’a ve Edo ahşap baskısına 19 istatistik düzeni.',
         },
         {
-          en: 'Desktop window in Electron + React + TypeScript over a Python backend it starts itself, talking through a local JSON API behind a random token; the backend is built with PyInstaller and shipped in an NSIS installer that moves earlier data and takes over autostart (tray, Windows notifications, CLI). Mobile in Flutter with platform channels to Kotlin. EN / TR, light / dark themes; secrets never leave the device.',
-          tr: 'Masaüstü penceresi Electron + React + TypeScript ile, kendi başlattığı bir Python arka ucunun üzerinde; ikisi rastgele bir jetonla korunan yerel bir JSON API üzerinden konuşur. Arka uç PyInstaller ile derlenip eski verileri taşıyan ve otomatik başlatmayı devralan bir NSIS kurulumunda dağıtılır (sistem tepsisi, Windows bildirimleri, CLI). Mobil Flutter ile, Kotlin’e platform kanalları. EN / TR, açık / koyu tema; gizli anahtarlar cihazdan hiç çıkmaz.',
+          en: 'Offline-first sync over Supabase (Postgres + Row Level Security, Google and e-mail code login): local SQLite is the main copy and only changes go up. Free and Premium plans read one limits table on both apps, with purchases through Google Play Billing and Paddle checked by edge functions. Desktop in Electron + React + TypeScript over a Python backend it starts itself (PyInstaller, NSIS installer), mobile in Flutter with platform channels to Kotlin. EN / TR, light / dark.',
+          tr: 'Supabase üzerinden çevrimdışı öncelikli eşitleme (Postgres + Row Level Security, Google ve e-posta koduyla giriş): ana kopya yerel SQLite, yalnızca değişiklikler gönderilir. Ücretsiz ve Premium planlar iki uygulamada tek bir sınır tablosunu okur, satın almalar Google Play Billing ve Paddle üzerinden edge function’larla doğrulanır. Masaüstü Electron + React + TypeScript ile, kendi başlattığı bir Python arka ucunun üzerinde (PyInstaller, NSIS kurulum), mobil Flutter ile, Kotlin’e platform kanalları. EN / TR, açık / koyu tema.',
         },
       ],
       metrics: [
-        { value: { en: '19K+', tr: '19 bin+' }, label: { en: 'Lines of Python, TypeScript, Dart & Kotlin', tr: 'Satır Python, TypeScript, Dart ve Kotlin' } },
-        { value: '2', label: { en: 'Apps: Windows + Android', tr: 'Uygulama: Windows + Android' } },
-        { value: '~110', label: 'Commits' },
-        { value: 'EN / TR', label: { en: 'Interface', tr: 'Arayüz' } },
+        { value: { en: '81%', tr: '%81' }, label: { en: 'Artist model Hit@12 on 8.5K held-out users', tr: '8,5 bin test kullanıcısında sanatçı modeli Hit@12' } },
+        { value: { en: '1.09M', tr: '1,09 M' }, label: { en: 'Songs in the training matrix', tr: 'Eğitim matrisindeki şarkı' } },
+        { value: { en: '95K+', tr: '95 bin+' }, label: { en: 'Lines of Python, TypeScript, Dart & Kotlin', tr: 'Satır Python, TypeScript, Dart ve Kotlin' } },
+        { value: '430+', label: 'Commits' },
       ],
-      images: playlistGallery,
+      images: songlogGallery,
     },
   },
   {
