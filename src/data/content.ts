@@ -130,7 +130,7 @@ const educationData = [
 ];
 
 const skillsData = [
-  { group: { en: 'Languages', tr: 'Programlama dilleri' }, items: ['Python', 'SQL', 'C#', 'JavaScript', 'MATLAB'] },
+  { group: { en: 'Languages', tr: 'Programlama dilleri' }, items: ['Python', 'SQL', 'C#', 'JavaScript', 'TypeScript', 'Dart', 'Kotlin', 'MATLAB'] },
   {
     group: { en: 'Machine & Deep Learning', tr: 'Makine & Derin Öğrenme' },
     items: [
@@ -141,6 +141,18 @@ const skillsData = [
       'Hugging Face',
       { en: 'Transfer Learning', tr: 'Transfer öğrenme' },
       'Fine-Tuning',
+    ],
+  },
+  {
+    group: { en: 'Recommender Systems', tr: 'Öneri Sistemleri' },
+    items: [
+      { en: 'Collaborative Filtering', tr: 'İşbirlikçi filtreleme' },
+      'Item-item kNN',
+      'ALS',
+      'RP3beta',
+      'item2vec',
+      { en: 'Rank Fusion (RRF)', tr: 'Sıralama birleştirme (RRF)' },
+      { en: 'Offline Evaluation', tr: 'Çevrimdışı değerlendirme' },
     ],
   },
   {
@@ -165,8 +177,8 @@ const skillsData = [
   },
   { group: { en: 'MLOps & Cloud', tr: 'MLOps & Bulut' }, items: ['AWS EC2', 'S3', 'SageMaker', 'Docker', 'Git', 'CI/CD', 'Flask'] },
   {
-    group: { en: 'Web & Databases', tr: 'Web & Veritabanları' },
-    items: ['React.js', 'Node.js', 'REST APIs', 'PostgreSQL', 'MSSQL'],
+    group: { en: 'Apps & Databases', tr: 'Uygulamalar & Veritabanları' },
+    items: ['React.js', 'Node.js', 'Electron', 'Flutter', 'REST APIs', 'PostgreSQL', 'Supabase', 'SQLite', 'MSSQL'],
   },
 ];
 
@@ -266,6 +278,57 @@ const gh = (repo: string) => `https://github.com/Xendoksia/${repo}`;
 
 const projectsData: ProjectData[] = [
   {
+    title: 'Songlog',
+    kind: { en: 'Desktop + Android App · RecSys', tr: 'Masaüstü + Android Uygulaması · Öneri Sistemi' },
+    description: {
+      en: 'A listening stats app for Windows and Android that records plays from any music app without the Spotify API, with its own recommendation model trained on 45M ListenBrainz interactions.',
+      tr: 'Windows ve Android için bir dinleme istatistikleri uygulaması: her müzik uygulamasındaki dinlemeleri Spotify API’si olmadan kaydeder, ListenBrainz’in 45 milyon etkileşimiyle eğitilmiş kendi öneri modeliyle öneri yapar.',
+    },
+    tags: ['Recommender Systems', 'kNN', 'RP3beta', 'Python', 'Flutter', 'Electron', 'React', 'Supabase'],
+    repo: gh('Spotify-Track-Ur-Playlist'),
+    featured: true,
+    case: {
+      order: 1,
+      summary: {
+        en: 'Spotify shows your listening once a year in Wrapped, and its API does not give your plays. Songlog keeps the whole record every day, on your own devices: it reads what Spotify, YouTube Music, Apple Music and other apps play from the system’s media controls, and turns it into statistics, a page for every track, artist and album, monthly summaries and suggestions from a recommendation model of its own. Both apps sync through Supabase and show the same numbers.',
+        tr: 'Spotify dinlediklerini yılda bir kez Wrapped’te gösterir, API’si de dinleme kayıtlarını vermez. Songlog bütün kaydı her gün, kendi cihazlarında tutar: Spotify, YouTube Music, Apple Music ve diğer uygulamaların çaldığını sistemin medya denetimlerinden okur; bunu istatistiklere, her şarkı, sanatçı ve albüm için bir sayfaya, aylık özetlere ve kendi öneri modelinden gelen önerilere dönüştürür. İki uygulama Supabase üzerinden eşitlenir ve aynı sayıları gösterir.',
+      },
+      built: [
+        {
+          en: 'Recommendation model trained for the app: only the needed parts of the 246 GB ListenBrainz dump were streamed on Kaggle into an 85K users × 276K artists matrix (37.2M pairs) and an 88K users × 1.09M songs matrix (45.3M pairs). Artists use item-item kNN (asymmetric cosine on log listens), songs fuse kNN and RP3beta rankings with reciprocal rank fusion. Compared against popularity, implicit ALS, item2vec and EASE, tuned on validation users and scored once on held-out ones.',
+          tr: 'Uygulama için eğitilmiş öneri modeli: 246 GB’lık ListenBrainz dökümünün yalnızca gereken kısımları Kaggle’da akıtılarak 85 bin kullanıcı × 276 bin sanatçılık (37,2 milyon çift) ve 88 bin kullanıcı × 1,09 milyon şarkılık (45,3 milyon çift) matrisler kuruldu. Sanatçılarda item-item kNN (log dinlemelerde asimetrik cosine), şarkılarda kNN ve RP3beta sıralamalarının reciprocal rank fusion ile birleşimi. Popülerlik, implicit ALS, item2vec ve EASE ile karşılaştırıldı, ayarlar doğrulama kullanıcılarında seçildi, test kullanıcılarında bir kez ölçüldü.',
+        },
+        {
+          en: 'Results: on 8,518 held-out users the artist model reaches Hit@12 81% and NDCG@12 0.38 (popularity 52% and 0.11). Song discovery finds 3.5–4.75× more hidden songs of never-played artists than showing suggested artists’ top songs. On my own history (leave one out) it found twice as many hidden artists as Deezer’s related artists (sign test p = 0.02) and won a blind A/B test.',
+          tr: 'Sonuçlar: 8.518 test kullanıcısında sanatçı modeli Hit@12 %81 ve NDCG@12 0,38’e ulaşıyor (popülerlik %52 ve 0,11). Şarkı keşfi, hiç dinlenmemiş sanatçıların gizli şarkılarını önerilen sanatçıların en popüler şarkılarını göstermeye göre 3,5–4,75 kat daha fazla buluyor. Kendi geçmişimde (birini dışarıda bırak) Deezer’ın benzer sanatçılarına göre iki kat fazla gizli sanatçı buldu (işaret testi p = 0,02) ve kör A/B testini kazandı.',
+        },
+        {
+          en: 'The models ship with the app as compact int32 neighbour tables and run offline on both platforms with the same scoring: recency-weighted seeds, a diversity decay, nothing already played, and a popular / balanced / niche setting. Each suggestion shows why it was picked, and a report tracks which ones were played later.',
+          tr: 'Modeller uygulamayla birlikte sıkıştırılmış int32 komşu tabloları olarak gelir ve iki platformda da aynı puanlamayla çevrimdışı çalışır: yakın zamana göre ağırlıklı tohumlar, çeşitlilik için azalma, dinlenmiş hiçbir şey önerilmez, popüler / dengeli / niş ayarı. Her öneri neden seçildiğini gösterir, bir karne sonradan hangilerinin dinlendiğini izler.',
+        },
+        {
+          en: 'Recording without the Spotify API: Windows media sessions (WinRT) on the PC, a Kotlin NotificationListenerService on Android that keeps recording while the app is closed. A play counts after 30 s and listening time comes from how far the position moved. Plays from video apps are cleaned and checked against Deezer’s catalog, so covers, mashups and fan uploads are left out, and the title rules are kept in Python, Dart and Kotlin and tested against the same cases.',
+          tr: 'Spotify API’si olmadan kayıt: PC’de Windows medya oturumları (WinRT), Android’de uygulama kapalıyken de kayda devam eden bir Kotlin NotificationListenerService. Bir dinleme 30 sn’den sonra sayılır, süre konumun gerçekte ne kadar ilerlediğinden hesaplanır. Video uygulamalarından gelen dinlemeler temizlenip Deezer kataloğuyla doğrulanır, böylece cover, mashup ve hayran yüklemeleri sayılmaz ve başlık kuralları Python, Dart ve Kotlin’de tutulur ve aynı vakalarla test edilir.',
+        },
+        {
+          en: 'Statistics for any week, month, year or picked dates: top lists with rank changes, genres (MusicBrainz + Wikidata), streaks, milestones, a page for every track, artist and album, a Feed of new releases, friends with a weekly podium and match score, Wrapped-style monthly summaries in seasonal themes, share cards, and 19 statistics layouts from Pixel and Cassette to Cyberpunk and an Edo woodblock print.',
+          tr: 'Herhangi bir hafta, ay, yıl ya da seçilen günler için istatistik: sıra değişimli listeler, türler (MusicBrainz + Wikidata), seriler, kilometre taşları, her şarkı, sanatçı ve albüm için bir sayfa, yeni çıkanlar akışı, haftalık kürsü ve uyum puanıyla arkadaşlar, mevsim temalı Wrapped tarzı aylık özetler, paylaşım kartları ve Piksel ile Kaset’ten Siberpunk’a ve Edo ahşap baskısına 19 istatistik düzeni.',
+        },
+        {
+          en: 'Offline-first sync over Supabase (Postgres + Row Level Security, Google and e-mail code login): local SQLite is the main copy and only changes go up. Free and Premium plans read one limits table on both apps, with purchases through Google Play Billing and Paddle checked by edge functions. Desktop in Electron + React + TypeScript over a Python backend it starts itself (PyInstaller, NSIS installer), mobile in Flutter with platform channels to Kotlin. EN / TR, light / dark.',
+          tr: 'Supabase üzerinden çevrimdışı öncelikli eşitleme (Postgres + Row Level Security, Google ve e-posta koduyla giriş): ana kopya yerel SQLite, yalnızca değişiklikler gönderilir. Ücretsiz ve Premium planlar iki uygulamada tek bir sınır tablosunu okur, satın almalar Google Play Billing ve Paddle üzerinden edge function’larla doğrulanır. Masaüstü Electron + React + TypeScript ile, kendi başlattığı bir Python arka ucunun üzerinde (PyInstaller, NSIS kurulum), mobil Flutter ile, Kotlin’e platform kanalları. EN / TR, açık / koyu tema.',
+        },
+      ],
+      metrics: [
+        { value: { en: '81%', tr: '%81' }, label: { en: 'Artist model Hit@12 on 8.5K held-out users', tr: '8,5 bin test kullanıcısında sanatçı modeli Hit@12' } },
+        { value: { en: '1.09M', tr: '1,09 M' }, label: { en: 'Songs in the training matrix', tr: 'Eğitim matrisindeki şarkı' } },
+        { value: { en: '95K+', tr: '95 bin+' }, label: { en: 'Lines of Python, TypeScript, Dart & Kotlin', tr: 'Satır Python, TypeScript, Dart ve Kotlin' } },
+        { value: '430+', label: 'Commits' },
+      ],
+      images: songlogGallery,
+    },
+  },
+  {
     title: 'SkinAI',
     kind: { en: 'Computer Vision · RAG', tr: 'Bilgisayarlı Görü · RAG' },
     description: {
@@ -276,7 +339,7 @@ const projectsData: ProjectData[] = [
     repo: gh('Skin-Disease-AI'),
     featured: true,
     case: {
-      order: 1,
+      order: 2,
       summary: {
         en: 'A web app that supports skin-disease diagnosis. Upload or capture a photo and get a classification, a pixel-level lesion mask, an attention heat-map and a RAG-based dermatology assistant that explains the result.',
         tr: 'Cilt hastalığı teşhisine destek olan bir web uygulaması. Bir fotoğraf yükleyin ya da çekin; sınıflandırma, piksel düzeyinde lezyon maskesi, dikkat ısı haritası ve sonucu açıklayan RAG tabanlı bir dermatoloji asistanı karşınızda.',
@@ -401,7 +464,6 @@ const projectsData: ProjectData[] = [
     },
     tags: ['BERT', 'Transformers', 'TTS', 'Python'],
     repo: gh('Sentiment-Analysis-with-TTS'),
-    featured: true,
     case: {
       order: 5,
       summary: {
@@ -481,56 +543,6 @@ const projectsData: ProjectData[] = [
           },
         },
       ],
-    },
-  },
-  {
-    title: 'Songlog',
-    kind: { en: 'Desktop + Android App · RecSys', tr: 'Masaüstü + Android Uygulaması · Öneri Sistemi' },
-    description: {
-      en: 'A listening log for Windows and Android that records what you play in any music app, without the Spotify API, and turns it into statistics, monthly summaries and suggestions from its own recommendation model trained on ListenBrainz.',
-      tr: 'Windows ve Android için bir dinleme günlüğü: hangi müzik uygulamasında ne dinlediğini Spotify API’si olmadan kaydeder, istatistiklere ve aylık özetlere dönüştürür, ListenBrainz verisiyle eğitilmiş kendi öneri modeliyle yeni sanatçılar ve şarkılar önerir.',
-    },
-    tags: ['Recommender Systems', 'kNN', 'RP3beta', 'Electron', 'React', 'TypeScript', 'Python', 'Flutter', 'Kotlin', 'Supabase', 'SQLite'],
-    repo: gh('Spotify-Track-Ur-Playlist'),
-    case: {
-      order: 2,
-      summary: {
-        en: 'Spotify shows your listening once a year in Wrapped, and its API does not give your plays. Songlog keeps the whole record every day, on your own devices: it reads what Spotify, YouTube Music, Apple Music and other apps play from the system’s media controls, and turns it into statistics, a page for every track, artist and album, monthly summaries and suggestions from a recommendation model of its own. Both apps sync through Supabase and show the same numbers.',
-        tr: 'Spotify dinlediklerini yılda bir kez Wrapped’te gösterir, API’si de dinleme kayıtlarını vermez. Songlog bütün kaydı her gün, kendi cihazlarında tutar: Spotify, YouTube Music, Apple Music ve diğer uygulamaların çaldığını sistemin medya denetimlerinden okur; bunu istatistiklere, her şarkı, sanatçı ve albüm için bir sayfaya, aylık özetlere ve kendi öneri modelinden gelen önerilere dönüştürür. İki uygulama Supabase üzerinden eşitlenir ve aynı sayıları gösterir.',
-      },
-      built: [
-        {
-          en: 'Recommendation model trained for the app: only the needed parts of the 246 GB ListenBrainz dump were streamed on Kaggle into an 85K users × 276K artists matrix (37.2M pairs) and an 88K users × 1.09M songs matrix (45.3M pairs). Artists use item-item kNN (asymmetric cosine on log listens), songs fuse kNN and RP3beta rankings with reciprocal rank fusion. Compared against popularity, implicit ALS, item2vec and EASE, tuned on validation users and scored once on held-out ones.',
-          tr: 'Uygulama için eğitilmiş öneri modeli: 246 GB’lık ListenBrainz dökümünün yalnızca gereken kısımları Kaggle’da akıtılarak 85 bin kullanıcı × 276 bin sanatçılık (37,2 milyon çift) ve 88 bin kullanıcı × 1,09 milyon şarkılık (45,3 milyon çift) matrisler kuruldu. Sanatçılarda item-item kNN (log dinlemelerde asimetrik cosine), şarkılarda kNN ve RP3beta sıralamalarının reciprocal rank fusion ile birleşimi. Popülerlik, implicit ALS, item2vec ve EASE ile karşılaştırıldı, ayarlar doğrulama kullanıcılarında seçildi, test kullanıcılarında bir kez ölçüldü.',
-        },
-        {
-          en: 'Results: on 8,518 held-out users the artist model reaches Hit@12 81% and NDCG@12 0.38 (popularity 52% and 0.11). Song discovery finds 3.5–4.75× more hidden songs of never-played artists than showing suggested artists’ top songs. On my own history (leave one out) it found twice as many hidden artists as Deezer’s related artists (sign test p = 0.02) and won a blind A/B test.',
-          tr: 'Sonuçlar: 8.518 test kullanıcısında sanatçı modeli Hit@12 %81 ve NDCG@12 0,38’e ulaşıyor (popülerlik %52 ve 0,11). Şarkı keşfi, hiç dinlenmemiş sanatçıların gizli şarkılarını önerilen sanatçıların en popüler şarkılarını göstermeye göre 3,5–4,75 kat daha fazla buluyor. Kendi geçmişimde (birini dışarıda bırak) Deezer’ın benzer sanatçılarına göre iki kat fazla gizli sanatçı buldu (işaret testi p = 0,02) ve kör A/B testini kazandı.',
-        },
-        {
-          en: 'The models ship with the app as compact int32 neighbour tables and run offline on both platforms with the same scoring: recency-weighted seeds, a diversity decay, nothing already played, and a popular / balanced / niche setting. Each suggestion shows why it was picked, and a report tracks which ones were played later.',
-          tr: 'Modeller uygulamayla birlikte sıkıştırılmış int32 komşu tabloları olarak gelir ve iki platformda da aynı puanlamayla çevrimdışı çalışır: yakın zamana göre ağırlıklı tohumlar, çeşitlilik için azalma, dinlenmiş hiçbir şey önerilmez, popüler / dengeli / niş ayarı. Her öneri neden seçildiğini gösterir, bir karne sonradan hangilerinin dinlendiğini izler.',
-        },
-        {
-          en: 'Recording without the Spotify API: Windows media sessions (WinRT) on the PC, a Kotlin NotificationListenerService on Android that keeps recording while the app is closed. A play counts after 30 s and listening time comes from how far the position moved. Plays from video apps are cleaned and checked against Deezer’s catalog, so covers, mashups and fan uploads are left out, and the title rules are kept in Python, Dart and Kotlin and tested against the same cases.',
-          tr: 'Spotify API’si olmadan kayıt: PC’de Windows medya oturumları (WinRT), Android’de uygulama kapalıyken de kayda devam eden bir Kotlin NotificationListenerService. Bir dinleme 30 sn’den sonra sayılır, süre konumun gerçekte ne kadar ilerlediğinden hesaplanır. Video uygulamalarından gelen dinlemeler temizlenip Deezer kataloğuyla doğrulanır, böylece cover, mashup ve hayran yüklemeleri sayılmaz ve başlık kuralları Python, Dart ve Kotlin’de tutulur ve aynı vakalarla test edilir.',
-        },
-        {
-          en: 'Statistics for any week, month, year or picked dates: top lists with rank changes, genres (MusicBrainz + Wikidata), streaks, milestones, a page for every track, artist and album, a Feed of new releases, friends with a weekly podium and match score, Wrapped-style monthly summaries in seasonal themes, share cards, and 19 statistics layouts from Pixel and Cassette to Cyberpunk and an Edo woodblock print.',
-          tr: 'Herhangi bir hafta, ay, yıl ya da seçilen günler için istatistik: sıra değişimli listeler, türler (MusicBrainz + Wikidata), seriler, kilometre taşları, her şarkı, sanatçı ve albüm için bir sayfa, yeni çıkanlar akışı, haftalık kürsü ve uyum puanıyla arkadaşlar, mevsim temalı Wrapped tarzı aylık özetler, paylaşım kartları ve Piksel ile Kaset’ten Siberpunk’a ve Edo ahşap baskısına 19 istatistik düzeni.',
-        },
-        {
-          en: 'Offline-first sync over Supabase (Postgres + Row Level Security, Google and e-mail code login): local SQLite is the main copy and only changes go up. Free and Premium plans read one limits table on both apps, with purchases through Google Play Billing and Paddle checked by edge functions. Desktop in Electron + React + TypeScript over a Python backend it starts itself (PyInstaller, NSIS installer), mobile in Flutter with platform channels to Kotlin. EN / TR, light / dark.',
-          tr: 'Supabase üzerinden çevrimdışı öncelikli eşitleme (Postgres + Row Level Security, Google ve e-posta koduyla giriş): ana kopya yerel SQLite, yalnızca değişiklikler gönderilir. Ücretsiz ve Premium planlar iki uygulamada tek bir sınır tablosunu okur, satın almalar Google Play Billing ve Paddle üzerinden edge function’larla doğrulanır. Masaüstü Electron + React + TypeScript ile, kendi başlattığı bir Python arka ucunun üzerinde (PyInstaller, NSIS kurulum), mobil Flutter ile, Kotlin’e platform kanalları. EN / TR, açık / koyu tema.',
-        },
-      ],
-      metrics: [
-        { value: { en: '81%', tr: '%81' }, label: { en: 'Artist model Hit@12 on 8.5K held-out users', tr: '8,5 bin test kullanıcısında sanatçı modeli Hit@12' } },
-        { value: { en: '1.09M', tr: '1,09 M' }, label: { en: 'Songs in the training matrix', tr: 'Eğitim matrisindeki şarkı' } },
-        { value: { en: '95K+', tr: '95 bin+' }, label: { en: 'Lines of Python, TypeScript, Dart & Kotlin', tr: 'Satır Python, TypeScript, Dart ve Kotlin' } },
-        { value: '430+', label: 'Commits' },
-      ],
-      images: songlogGallery,
     },
   },
   {
